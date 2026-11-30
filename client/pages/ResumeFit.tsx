@@ -396,7 +396,7 @@ export default function ResumeFit() {
           </Card>
 
           {/* Analyze Button */}
-          <div className="lg:col-span-2 flex justify-center">
+          <div className="lg:col-span-2 flex justify-center gap-4">
             <Button
               size="lg"
               onClick={handleAnalyze}
@@ -415,10 +415,50 @@ export default function ResumeFit() {
                 </>
               )}
             </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              onClick={() => {
+                setAnalysisResult(mockAnalysis);
+                setApiResult({
+                  match_score: 0.87,
+                  skills: ["React", "TypeScript", "Node.js", "Python", "Docker", "MongoDB"],
+                  role_predictions: [
+                    { role: "Senior Full-Stack Developer", score: 0.94 },
+                    { role: "Frontend Architect", score: 0.88 },
+                    { role: "Software Engineer", score: 0.82 }
+                  ],
+                  resume_text: "Experienced Full Stack Software Engineer with 5+ years building scalable web applications using React, TypeScript, Node.js, Python, and cloud infrastructure. Led engineering initiatives, optimized web performance by 40%, and mentored junior developers.",
+                  suggestions: [
+                    "Add certifications for cloud providers like AWS or GCP.",
+                    "Include quantifiable business impact metrics in recent projects.",
+                    "Highlight architectural design and CI/CD automation achievements."
+                  ]
+                });
+                setShowResults(true);
+              }}
+              className="px-8"
+            >
+              View Sample Analysis
+            </Button>
           </div>
         </div>
       ) : (
-        <Tabs defaultValue="overview" className="space-y-6">
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <Button variant="outline" size="sm" onClick={() => setShowResults(false)}>
+              ← Back to Resume Input
+            </Button>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" onClick={handleSaveReport}>
+                <Save className="h-4 w-4 mr-1" /> Save Report
+              </Button>
+              <Button size="sm" onClick={handleExportPDF}>
+                <Download className="h-4 w-4 mr-1" /> Export PDF
+              </Button>
+            </div>
+          </div>
+          <Tabs defaultValue="overview" className="space-y-6">
             <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="skills">Skills Analysis</TabsTrigger>
@@ -751,13 +791,10 @@ export default function ResumeFit() {
               <Save className="h-4 w-4 mr-2" />
               Save Report
             </Button>
-            <Button variant="outline" onClick={handleExportPDF}>
-              <Download className="h-4 w-4 mr-2" />
-              Export PDF
-            </Button>
           </div>
         </Tabs>
-      )}
-    </div>
-  );
+      </div>
+    )}
+  </div>
+);
 }

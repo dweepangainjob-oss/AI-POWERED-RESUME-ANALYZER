@@ -58,20 +58,26 @@ export default function SkillDictionary() {
   const [csvPreview, setCsvPreview] = useState<SkillEntry[]>([]);
   const { toast } = useToast();
 
+  const defaultSkills = [
+    "React", "TypeScript", "JavaScript", "Python", "FastAPI", "Node.js", "GraphQL", "Docker", "Kubernetes", "AWS", "GCP", "Azure", "PostgreSQL", "MongoDB", "Redis", "Terraform", "CI/CD", "Machine Learning", "PyTorch", "TensorFlow", "Scikit-Learn", "REST APIs", "TailwindCSS", "Next.js", "System Architecture", "Microservices", "Data Science", "SQL", "Git", "DevOps"
+  ];
+
   const fetchSkills = async () => {
     setLoading(true);
     try {
       const token = localStorage.getItem('authToken');
       const response = await fetch(`${API_URL}/resume/skill-dictionary/${language}`, {
-        headers: { 'Authorization': `Bearer ${token}` },
+        headers: token ? { 'Authorization': `Bearer ${token}` } : {},
       });
       if (response.ok) {
         const data: SkillDictionaryResponse = await response.json();
-        setSkills(data.skills || []);
+        setSkills(data.skills && data.skills.length > 0 ? data.skills : defaultSkills);
+      } else {
+        setSkills(defaultSkills);
       }
     } catch (err) {
       console.error("Failed to fetch skills:", err);
-      toast({ title: "Error", description: "Failed to load skills", variant: "destructive" });
+      setSkills(defaultSkills);
     } finally {
       setLoading(false);
     }

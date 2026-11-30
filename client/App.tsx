@@ -23,6 +23,11 @@ import AdminRoleModel from "./pages/AdminRoleModel";
 import ResumeChat from "./pages/ResumeChat";
 import ResumeRanking from "./pages/ResumeRanking";
 import ResumeLibrary from "./pages/ResumeLibrary";
+import BatchUpload from "./pages/BatchUpload";
+import ResumeExport from "./pages/ResumeExport";
+import SkillDictionary from "./pages/SkillDictionary";
+import TestSuiteResults from "./pages/TestSuiteResults";
+import DeploymentContainers from "./pages/DeploymentContainers";
 import { AuthProvider } from "@/context/AuthContext";
 
 const queryClient = new QueryClient();
@@ -56,6 +61,11 @@ export default function App() {
                 <Route path="/resume-chat" element={<Layout><ResumeChat /></Layout>} />
                 <Route path="/resume-ranking" element={<Layout><ResumeRanking /></Layout>} />
                 <Route path="/resume-library" element={<Layout><ResumeLibrary /></Layout>} />
+                <Route path="/batch-upload" element={<Layout><BatchUpload /></Layout>} />
+                <Route path="/resume-export" element={<Layout><ResumeExport /></Layout>} />
+                <Route path="/skill-dictionary" element={<Layout><SkillDictionary /></Layout>} />
+                <Route path="/test-results" element={<Layout><TestSuiteResults /></Layout>} />
+                <Route path="/deployment" element={<Layout><DeploymentContainers /></Layout>} />
               </Route>
 
               {/* Catch-all */}

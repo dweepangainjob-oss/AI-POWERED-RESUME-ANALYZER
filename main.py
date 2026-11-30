@@ -157,12 +157,12 @@ async def metrics():
     return PlainTextResponse("Metrics disabled", status_code=404)
 
 
-# Include routers with version prefix
-# Note: resume_fit.api_router already has /api prefix, so include it without version prefix
+# Include routers directly and with version prefix
 for r in ALL_ROUTERS:
     if r == resume_fit.api_router:
         app.include_router(r)  # Already has /api prefix
     else:
+        app.include_router(r)
         app.include_router(r, prefix="/api/v1")
 
 app.openapi = create_custom_openapi(app)

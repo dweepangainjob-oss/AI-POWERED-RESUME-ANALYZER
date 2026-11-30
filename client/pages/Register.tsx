@@ -56,7 +56,7 @@ export default function Register() {
             <span className="text-2xl">🧠</span>
           </div>
           <CardTitle className="text-2xl">Create Account</CardTitle>
-          <CardDescription>Join HRGenius and transform your HR with AI</CardDescription>
+          <CardDescription>Join ResumeMind AI and transform your HR with AI</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

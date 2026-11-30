@@ -9,63 +9,64 @@ export default defineConfig({
   server: {
     port: 8080,
     proxy: {
-      // Python FastAPI backend routes (port 8000)
-      '/api': {
-        target: 'http://localhost:8000',
-        changeOrigin: true
-      },
+      '/api': { target: 'http://localhost:8000', changeOrigin: true },
       '/resume': {
         target: 'http://localhost:8000',
-        changeOrigin: true
+        changeOrigin: true,
+        bypass: (req) => (req.headers.accept?.includes('text/html') ? '/index.html' : null)
       },
       '/auth': {
         target: 'http://localhost:8000',
-        changeOrigin: true
+        changeOrigin: true,
+        bypass: (req) => (req.headers.accept?.includes('text/html') ? '/index.html' : null)
       },
       '/interview': {
         target: 'http://localhost:8000',
-        changeOrigin: true
+        changeOrigin: true,
+        bypass: (req) => (req.headers.accept?.includes('text/html') ? '/index.html' : null)
       },
       '/onboarding': {
         target: 'http://localhost:8000',
-        changeOrigin: true
+        changeOrigin: true,
+        bypass: (req) => (req.headers.accept?.includes('text/html') ? '/index.html' : null)
       },
       '/performance': {
         target: 'http://localhost:8000',
-        changeOrigin: true
+        changeOrigin: true,
+        bypass: (req) => (req.headers.accept?.includes('text/html') ? '/index.html' : null)
       },
       '/compensation': {
         target: 'http://localhost:8000',
-        changeOrigin: true
+        changeOrigin: true,
+        bypass: (req) => (req.headers.accept?.includes('text/html') ? '/index.html' : null)
       },
       '/learning': {
         target: 'http://localhost:8000',
-        changeOrigin: true
+        changeOrigin: true,
+        bypass: (req) => (req.headers.accept?.includes('text/html') ? '/index.html' : null)
       },
       '/attendance': {
         target: 'http://localhost:8000',
-        changeOrigin: true
+        changeOrigin: true,
+        bypass: (req) => (req.headers.accept?.includes('text/html') ? '/index.html' : null)
       },
       '/diversity': {
         target: 'http://localhost:8000',
-        changeOrigin: true
+        changeOrigin: true,
+        bypass: (req) => (req.headers.accept?.includes('text/html') ? '/index.html' : null)
       },
       '/turnover': {
         target: 'http://localhost:8000',
-        changeOrigin: true
+        changeOrigin: true,
+        bypass: (req) => (req.headers.accept?.includes('text/html') ? '/index.html' : null)
       },
-      '/ai': {
-        target: 'http://localhost:8000',
-        changeOrigin: true
-      },
+      '/ai': { target: 'http://localhost:8000', changeOrigin: true },
       '/admin': {
         target: 'http://localhost:8000',
-        changeOrigin: true
+        changeOrigin: true,
+        bypass: (req) => (req.headers.accept?.includes('text/html') ? '/index.html' : null)
       },
-      '/ollama': {
-        target: 'http://localhost:8000',
-        changeOrigin: true
-      },
+      '/ollama': { target: 'http://localhost:8000', changeOrigin: true },
     },
     watch: {
       ignored: ['app/*', '.venv/*', '__pycache__/*', '*.pyc']

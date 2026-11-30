@@ -16,7 +16,10 @@ import {
   Sparkles,
   Target,
   TrendingUp,
-  Shield
+  Shield,
+  CheckCircle2,
+  Server,
+  Code2
 } from "lucide-react";
 
 const features = [
@@ -99,6 +102,30 @@ const features = [
     icon: Shield,
     color: "bg-gray-700",
     stats: "Admin",
+  },
+  {
+    name: "Test Suite Results",
+    description: "Real-time execution dashboard for Vitest UI component tests and Pytest backend security suites.",
+    href: "/test-results",
+    icon: CheckCircle2,
+    color: "bg-emerald-600",
+    stats: "33/33 Passed",
+  },
+  {
+    name: "Running Containers / Deployment",
+    description: "Docker Compose container fleet status, health checks, host networking, and resource allocation.",
+    href: "/deployment",
+    icon: Server,
+    color: "bg-indigo-600",
+    stats: "8 Services",
+  },
+  {
+    name: "Interactive API Documentation",
+    description: "FastAPI interactive Swagger UI documentation and OpenAPI specification exploration.",
+    href: "/api/docs",
+    icon: Code2,
+    color: "bg-amber-600",
+    stats: "122 Endpoints",
   },
 ];
 

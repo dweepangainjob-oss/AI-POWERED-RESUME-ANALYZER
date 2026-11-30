@@ -43,7 +43,7 @@ export default function Login() {
             <span className="text-2xl">🧠</span>
           </div>
           <CardTitle className="text-2xl">Welcome Back</CardTitle>
-          <CardDescription>Sign in to access your HRGenius dashboard</CardDescription>
+          <CardDescription>Sign in to access your ResumeMind AI dashboard</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

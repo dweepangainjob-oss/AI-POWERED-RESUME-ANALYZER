@@ -28,6 +28,12 @@ import {
   User,
   Settings,
   Shield,
+  Upload,
+  Download,
+  ListFilter,
+  CheckCircle2,
+  Server,
+  Code2,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
@@ -41,6 +47,36 @@ const navigationItems = [
     name: "Résumé-Job Fit Engine",
     href: "/resume-fit",
     icon: FileText,
+  },
+  {
+    name: "Resume Library",
+    href: "/resume-library",
+    icon: FileText,
+  },
+  {
+    name: "Resume Ranking",
+    href: "/resume-ranking",
+    icon: ListFilter,
+  },
+  {
+    name: "Resume Chat",
+    href: "/resume-chat",
+    icon: MessageSquare,
+  },
+  {
+    name: "Batch Upload",
+    href: "/batch-upload",
+    icon: Upload,
+  },
+  {
+    name: "Resume Export",
+    href: "/resume-export",
+    icon: Download,
+  },
+  {
+    name: "Skill Dictionary",
+    href: "/skill-dictionary",
+    icon: BookOpen,
   },
   {
     name: "Turnover & Retention",
@@ -89,6 +125,21 @@ const adminNavigationItems = [
     name: "Admin: Role Predictor",
     href: "/admin/role-predictor",
     icon: Shield,
+  },
+  {
+    name: "Test Suite Results",
+    href: "/test-results",
+    icon: CheckCircle2,
+  },
+  {
+    name: "Running Containers",
+    href: "/deployment",
+    icon: Server,
+  },
+  {
+    name: "Interactive API Docs",
+    href: "/api/docs",
+    icon: Code2,
   },
 ];
 
@@ -147,8 +198,8 @@ export default function Layout({ children }: LayoutProps) {
               <Sparkles className="h-4 w-4 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="font-semibold text-lg">HRGenius</h1>
-              <p className="text-xs text-muted-foreground">AI-Powered HR</p>
+              <h1 className="font-semibold text-lg">ResumeMind AI</h1>
+              <p className="text-xs text-muted-foreground">AI-Powered Resume & HR</p>
             </div>
           </div>
           <ScrollArea className="flex-1 p-4">
@@ -203,7 +254,7 @@ export default function Layout({ children }: LayoutProps) {
         <div className="flex items-center justify-between h-16 px-4 border-b bg-background">
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" id="mobile-menu-trigger" aria-label="Open Mobile Menu">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
@@ -213,8 +264,8 @@ export default function Layout({ children }: LayoutProps) {
                   <Sparkles className="h-4 w-4 text-primary-foreground" />
                 </div>
                 <div>
-                  <h1 className="font-semibold text-lg">HRGenius</h1>
-                  <p className="text-xs text-muted-foreground">AI-Powered HR</p>
+                  <h1 className="font-semibold text-lg">ResumeMind AI</h1>
+                  <p className="text-xs text-muted-foreground">AI-Powered Resume & HR</p>
                 </div>
               </div>
               <ScrollArea className="flex-1 p-4">
@@ -227,8 +278,8 @@ export default function Layout({ children }: LayoutProps) {
               <Sparkles className="h-4 w-4 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="font-semibold text-lg">HRGenius</h1>
-              <p className="text-xs text-muted-foreground">AI-Powered HR</p>
+              <h1 className="font-semibold text-lg">ResumeMind AI</h1>
+              <p className="text-xs text-muted-foreground">AI-Powered Resume & HR</p>
             </div>
           </div>
         </div>
